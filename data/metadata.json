@@ -1,0 +1,14 @@
+{
+  "uuid": "menu-leak-fix@hotamago.github.io",
+  "name": "Menu Leak Fix",
+  "description": "Frees destroyed popup menus that GNOME Shell keeps in memory. Without it, every screen lock leaves the menus of your extensions behind, and garbage collection pauses the desktop longer and longer.",
+  "shell-version": [
+    "50"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "url": "https://github.com/hotamago/menu-leak-fix",
+  "version-name": "0.1.0"
+}
