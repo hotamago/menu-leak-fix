@@ -14,6 +14,14 @@ pauses. On a real desktop with 19 extensions, after 33 hours, the desktop froze 
 GNOME Shell 50.5 and later fix part of this, and [!4509] is open for the rest. Ubuntu 26.04 ships 50.1, which has all of
 it. See [docs/upstream.md](docs/upstream.md).
 
+Objects leaked by one screen lock on GNOME Shell 50.1, measured in a headless shell over 17 locks:
+
+| Extension | Without | With Menu Leak Fix |
+|---|---|---|
+| Clipboard Indicator, 15 entries | 234 | 0 |
+| Vitals | 133 | 0 |
+| Space Bar | 106 | 0 |
+
 ## What it does
 
 - Half a second after extensions are turned on or off, or the screen is locked or unlocked, it looks through GNOME

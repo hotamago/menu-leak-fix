@@ -25,4 +25,6 @@ npm run pack   # zip for extensions.gnome.org
 - **Private API** (`debugGetSignalTrackers()`, `SignalTracker._map`, `QuickSettingsMenu._overlay`): check that it exists,
   and stop on the first surprise.
 - Do not use `connectObject()` here.
+- Destroying an orphaned toggle menu makes Blur my Shell log two "no handler with id" warnings per lock. They come from
+  its own cleanup and are harmless.
 - Add a GNOME Shell version to `metadata.json` only after measuring on it.
