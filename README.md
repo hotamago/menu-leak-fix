@@ -18,7 +18,7 @@ Objects leaked by one screen lock on GNOME Shell 50.1, measured in a headless sh
 
 | Extension | Without | With Menu Leak Fix |
 |---|---|---|
-| Clipboard Indicator, 15 entries | 234 | 0 |
+| Clipboard Indicator, 15 entries | 234 | 5 (a separator it never adds to its menu, its own bug) |
 | Vitals | 133 | 0 |
 | Space Bar | 106 | 0 |
 

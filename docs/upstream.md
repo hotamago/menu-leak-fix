@@ -8,9 +8,15 @@ Checked on 2026-12-23 against `main` (119761e5), the `gnome-50` branch, and the 
 | `popupMenu.js`, `addMenuItem()` with a submenu | Every submenu | Fixed, [!4426] | 50.5 |
 | `popupMenu.js`, a section inside another actor | The section, because only its actor is destroyed | Fixed, [!4444] | 50.6 |
 | `panel.js`, `_onMenuSet()` | The menu and button of every panel indicator | Open: issue [#9163], [!4509] | Not fixed in 50.7 |
-| `quickSettings.js`, `_completeAddItem()` | The menu of a destroyed toggle, still in the overlay | Not reported | Not fixed in 50.7 |
+| `quickSettings.js`, `_completeAddItem()` | The menu of a destroyed toggle, still in the overlay | Open: [#9600] | Not fixed in 50.7 |
 
-So nothing new needs to be reported for the first four. Three texts are worth sending. **None of them has been sent.** `0` in the table below means that no class grew in 17 locks.
+Sent on 2026-12-23:
+
+- the comment below on [!4509]
+- the Quick Settings report, as [#9600]
+
+The Launchpad request in section 3 has not been sent. The 5 objects that Clipboard Indicator still leaks are a separator that
+it creates but never adds to its menu, so that part is its own bug.
 
 ## 1. Comment for !4509 (or #9163)
 
@@ -24,7 +30,7 @@ So nothing new needs to be reported for the first four. Three texts are worth se
 >
 > | Extension | Leaked per lock | Of these | After dropping the trackers of destroyed menus |
 > |---|---|---|---|
-> | clipboard-indicator, 15 entries | 234 | 76 `St.Button`, 15 `ClipboardEntry` | 0 |
+> | clipboard-indicator, 15 entries | 234 | 76 `St.Button`, 15 `ClipboardEntry` | 5 |
 > | Vitals | 133 | 30 `St.Icon`, 10 `PopupSubMenu` | 0 |
 > | space-bar | 106 | 59 `SettingsSubject`, 9 `Gio.Settings` | 0 |
 >
@@ -89,3 +95,4 @@ So nothing new needs to be reported for the first four. Three texts are worth se
 [!4444]: https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/4444
 [!4509]: https://gitlab.gnome.org/GNOME/gnome-shell/-/merge_requests/4509
 [#9163]: https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/9163
+[#9600]: https://gitlab.gnome.org/GNOME/gnome-shell/-/issues/9600
